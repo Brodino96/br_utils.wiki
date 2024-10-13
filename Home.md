@@ -8,12 +8,32 @@
 * Gets triggered whenever the `PlayerPedId()` of the current client is changed  
 * Usage example:
 ```lua
-local function removeCriticalHits()
-    SetPedSuffersCriticalHits(PlayerPedId(), (not Config.disableHeadshot))
+local function setAttributes()
+    local playerPed = PlayerPedId()
+    SetPedSuffersCriticalHits(playerPed, (not Config.player.disableHeadshot))
+    SetPedCanLosePropsOnDamage(playerPed, (not Config.player.disableHatDrop), 0)
+    SetPedConfigFlag(playerPed, 35, (not Config.player.disableAutomaticHelmet))
 end
 
 RegisterNetEvent("br_utils:onPedChange")
-AddEventHandler("br_utils:onPedChange", removeCriticalHits)
+AddEventHandler("br_utils:onPedChange", setAttributes)
 ```
-This is a snippet from `criticalHits.lua`, by default every ped can suffer critical hits so we have to trigger the function everytime it gets changed
+This is a snippet from `playerAttributes.lua`
+
 ***
+
+### playerLoaded `"br_utils:playerLoaded"`
+* An internal event that gets triggered whenever the player is considered loaded by the main framework
+* Usage example:
+```lua
+local function setAttributes()
+    local playerPed = PlayerPedId()
+    SetPedSuffersCriticalHits(playerPed, (not Config.player.disableHeadshot))
+    SetPedCanLosePropsOnDamage(playerPed, (not Config.player.disableHatDrop), 0)
+    SetPedConfigFlag(playerPed, 35, (not Config.player.disableAutomaticHelmet))
+end
+
+RegisterNetEvent("br_utils:playerLoaded")
+AddEventHandler("br_utils:playerLoaded", setAttributes)
+```
+This is a snippet from `playerAttributes.lua`
