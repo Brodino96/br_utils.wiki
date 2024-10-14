@@ -2,16 +2,17 @@
 
 ***
 
-### player.disableHeadshot `[boolean]`
+## Player
+### disableHeadshot `[boolean]`
 * Disables the playerPed from suffering critical hits on the head (it will apply the same damage as if he got hit on the chest)
 
-### player.disableHatDrop `[boolean]`
+### disableHatDrop `[boolean]`
 * Disables the playerPed from dropping his hat when getting hit by melee
 
-### player.disableAutomaticHelment `[boolean]`
+### disableAutomaticHelment `[boolean]`
 * Disables the playerPed from automatically wearing a random helmet while standing still on a bike or bicycle
 
-### player.disableIdleCamera `[boolean]`
+### disableIdleCamera `[boolean]`
 * Stops the game from enabling the idle camera after being inactive for a while
 
 
