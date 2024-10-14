@@ -1,3 +1,0 @@
-caopojdwpoadwa
-dwaldènowad
-wadmplna
