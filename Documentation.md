@@ -1,8 +1,10 @@
-# Client [events]
+# Client
 
 ***
 
-## onPedChange `"br_utils:onPedChange"`
+## Events
+
+### onPedChange `"br_utils:onPedChange"`
 * Gets triggered whenever the `PlayerPedId()` of the current client is changed  
 * Usage example:
 ```lua
@@ -20,7 +22,7 @@ This is a snippet from `playerAttributes.lua`
 
 ***
 
-## playerLoaded `"br_utils:playerLoaded"`
+### playerLoaded `"br_utils:playerLoaded"`
 * An internal event that gets triggered whenever the player is considered loaded by the main framework
 * Usage example:
 ```lua
@@ -42,13 +44,13 @@ This is a snippet from `playerAttributes.lua`
 
 ***
 
-## player.disableHeadshot `[bool]`
+### player.disableHeadshot `[bool]`
 * Disables the playerPed from suffering critical hits on the head (it will apply the same damage as if he got hit on the chest)
 
-## player.disableHatDrop `[bool]`
+### player.disableHatDrop `[bool]`
 * Disables the playerPed from dropping his hat when getting hit by melee
 
-## player.disableAutomaticHelment `[bool]`
+### player.disableAutomaticHelment `[bool]`
 * Disables the playerPed from automatically wearing a random helmet while standing still on a bike or bicycle
 
 ***
