@@ -1,21 +1,46 @@
+***
+
 # Config
 
 ***
 
+
+
+### isStaff `[table]`
+_These are the settings for the check made by the server export: `exports["br_utils"]:isStaff(id)`_
+* enable `[boolean]`
+  * _Whenever the export should be registered or not_
+* type `[string]`
+  * _The type of check it should execute_
+* values `[table]`
+  * _The actual value it should compare during the check_  
+
 ## Player
 ### disableHeadshot `[boolean]`
-* Disables the playerPed from suffering critical hits on the head (it will apply the same damage as if he got hit on the chest)
+_Disables the playerPed from suffering critical hits on the head (it will apply the same damage as if he got hit on the chest)_
 
 ### disableHatDrop `[boolean]`
-* Disables the playerPed from dropping his hat when getting hit by melee
-
-### disableAutomaticHelment `[boolean]`
-* Disables the playerPed from automatically wearing a random helmet while standing still on a bike or bicycle
+_Disables the playerPed from dropping his hat when getting hit by melee_
 
 ### disableIdleCamera `[boolean]`
-* Stops the game from enabling the idle camera after being inactive for a while
+_Stops the game from enabling the idle camera after being inactive for a while_
 
 
+## Vehicle
+### disableAutoHelment `[boolean]`
+_Disables the playerPed from automatically wearing a random helmet while standing still on a bike or bicycle_
+
+### disableTurbulence `[boolean]`
+_Disables the air turbolence while piloting planes and elicopters_
+
+## Weapon
+### damage `[table]`
+* enable `[boolean]`  
+_If the script should overwrite the current weapon damages with the ones in the values table_
+* values `[table]`  
+_An array containing a list of all the weapons that should have the damage overwritten and the damage it should be replaced to_
+
+***
 
 # Client
 
@@ -37,11 +62,13 @@ end
 RegisterNetEvent("br_utils:onPedChange")
 AddEventHandler("br_utils:onPedChange", setAttributes)
 ```
-This is a snippet from `playerAttributes.lua`
+_This is a snippet from `playerAttributes.lua`_
 
 ***
 
 ### playerLoaded `"br_utils:playerLoaded"`
+* vehicle `[integer]`
+  * _Holds the vehicle handle as a variable_
 * An internal event that gets triggered whenever the player is considered loaded by the main framework
 * Usage example:
 ```lua
@@ -55,7 +82,36 @@ end
 RegisterNetEvent("br_utils:playerLoaded")
 AddEventHandler("br_utils:playerLoaded", setAttributes)
 ```
-This is a snippet from `playerAttributes.lua`
+_This is a snippet from `playerAttributes.lua`_
+
+***
+
+### onVehicleChange `"br_utils:onVehicleChange"`
+* Gets triggered whenever the player changes the vehicle is in
+* Usage example:
+```lua
+local function disableTurbulence(veh)
+
+    local vehType = GetVehicleType(veh)
+
+    if vehType == "heli" then
+        SetHeliTurbulenceScalar(veh, 0.0)
+        SetHelicopterRollPitchYawMult(veh, 0.0)
+        Debug.info("Helicopter turbolence set to 0")
+    end
+
+    if vehType == "plane" then
+        SetPlaneTurbulenceMultiplier(veh, 0.0)
+        Debug.info("Plane turbolence set to 0")
+    end
+end
+
+if Config.vehicles.disableTurbulence then
+    AddEventHandler("br_utils:onVehicleChange", disableTurbulence)
+end
+```
+_This is a snippet from `airTurbulence.lua`_
+
 
 ***
 
